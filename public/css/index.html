@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgendaPro - Gestão de Agendamentos</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>AgendaPro</h1>
+      <p>Sistema inteligente de agendamentos para salão de beleza</p>
+    </header>
+
+    <div class="card-box">
+      <h2>Novo Agendamento</h2>
+      <form id="booking-form">
+        <div class="form-grid">
+          <input type="text" id="clientName" placeholder="Nome do(a) cliente" required />
+          <input type="tel" id="clientPhone" placeholder="WhatsApp / Telefone" required />
+          <select id="serviceId" required>
+            <option value="">Carregando serviços...</option>
+          </select>
+          <input type="date" id="date" required />
+          <input type="time" id="time" required />
+        </div>
+        <button type="submit" class="btn-primary">Confirmar Agendamento</button>
+      </form>
+    </div>
+
+    <h2 style="margin-bottom: 14px; font-size: 1.2rem;">Horários Agendados</h2>
+    <div id="appointments-list" class="appointments-list"></div>
+  </div>
+
+  <script>
+    const bookingForm = document.getElementById('booking-form');
+    const serviceSelect = document.getElementById('serviceId');
+    const appointmentsList = document.getElementById('appointments-list');
+
+    async function loadServices() {
+      const response = await fetch('/api/services');
+      const services = await response.json();
+
+      serviceSelect.innerHTML = '<option value="">Selecione o serviço</option>' +
+        services.map(s => `
+          <option value="${s.id}">
+            ${s.name} — R$ ${s.price.toFixed(2)} (${s.duration} min)
+          </option>
+        `).join('');
+    }
+
+    async function loadAppointments() {
+      const response = await fetch('/api/appointments');
+      const appointments = await response.json();
+
+      if (appointments.length === 0) {
+        appointmentsList.innerHTML = '<p style="color: #94a3b8;">Nenhum horário agendado ainda.</p>';
+        return;
+      }
+
+      appointmentsList.innerHTML = appointments.map(app => {
+        const formattedDate = app.date.split('-').reverse().join('/');
+        return `
+          <div class="appointment-card">
+            <div class="app-info">
+              <h3>${app.clientName} • ${app.service.name}</h3>
+              <div class="app-details">
+                📅 ${formattedDate} às ⏰ ${app.time} | 📱 ${app.clientPhone} | R$ ${app.service.price.toFixed(2)}
+              </div>
+            </div>
+            <div class="app-actions">
+              <span class="status-badge status-${app.status}">${app.status}</span>
+              ${app.status === 'Agendado' ? `
+                <button class="btn-small btn-done" onclick="updateStatus(${app.id}, 'Concluido')">Concluir</button>
+                <button class="btn-small btn-cancel" onclick="updateStatus(${app.id}, 'Cancelado')">Cancelar</button>
+              ` : ''}
+              <button class="btn-small btn-delete" onclick="deleteAppointment(${app.id})">Excluir</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function updateStatus(id, status) {
+      await fetch(`/api/appointments/${id}/status`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status })
+      });
+      loadAppointments();
+    }
+
+    async function deleteAppointment(id) {
+      await fetch(`/api/appointments/${id}`, { method: 'DELETE' });
+      loadAppointments();
+    }
+
+    bookingForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const payload = {
+        clientName: document.getElementById('clientName').value,
+        clientPhone: document.getElementById('clientPhone').value,
+        serviceId: document.getElementById('serviceId').value,
+        date: document.getElementById('date').value,
+        time: document.getElementById('time').value
+      };
+
+      const response = await fetch('/api/appointments', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      if (!response.ok) {
+        const err = await response.json();
+        alert(err.error || 'Erro ao agendar.');
+        return;
+      }
+
+      bookingForm.reset();
+      loadAppointments();
+    });
+
+    loadServices();
+    loadAppointments();
+  </script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #0f172a;
+  color: #f8fafc;
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 820px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+header h1 {
+  font-size: 2.2rem;
+  color: #f472b6;
+  margin-bottom: 8px;
+}
+
+header p {
+  color: #94a3b8;
+}
+
+.card-box {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  padding: 24px;
+  border-radius: 12px;
+  margin-bottom: 28px;
+}
+
+.card-box h2 {
+  font-size: 1.2rem;
+  margin-bottom: 16px;
+  color: #f8fafc;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  background-color: #0f172a;
+  color: #fff;
+  font-size: 0.95rem;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #f472b6;
+}
+
+button.btn-primary {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  background-color: #f472b6;
+  color: #0f172a;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+button.btn-primary:hover {
+  background-color: #ec4899;
+  color: #fff;
+}
+
+.appointments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.appointment-card {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  padding: 16px 20px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.app-info h3 {
+  font-size: 1.05rem;
+  color: #f8fafc;
+  margin-bottom: 4px;
+}
+
+.app-details {
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+.app-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.status-badge {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.status-Agendado {
+  background-color: #0284c7;
+  color: #fff;
+}
+
+.status-Concluido {
+  background-color: #16a34a;
+  color: #fff;
+}
+
+.status-Cancelado {
+  background-color: #64748b;
+  color: #fff;
+}
+
+.btn-small {
+  padding: 7px 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-done {
+  background-color: #22c55e;
+  color: #0f172a;
+}
+
+.btn-cancel {
+  background-color: #f59e0b;
+  color: #0f172a;
+}
+
+.btn-delete {
+  background-color: #ef4444;
+  color: #fff;
+}
